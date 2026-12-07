@@ -137,7 +137,7 @@ if(PLATFORM_DESKTOP)
 else()
     set(O2N_ICON "${CMAKE_CURRENT_SOURCE_DIR}/icon.jpg")
     add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/Ounce2NX.nro"
-        COMMAND ${NX_NACPTOOL_EXE} --create "Ounce2NX settings" "Ounce2NX contributors（汉化版）"
+        COMMAND ${NX_NACPTOOL_EXE} --create "Ounce2NX设置" "Ounce2NX contributors（汉化版）"
                 "${O2N_VERSION}汉化版" o2n-settings.nacp
         COMMAND ${NX_ELF2NRO_EXE} o2n-settings.elf Ounce2NX.nro --icon=${O2N_ICON}
                 --nacp=o2n-settings.nacp --romfsdir=${O2N_RES}
