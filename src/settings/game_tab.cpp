@@ -154,8 +154,17 @@ class GameTab : public Page
         addBootStop();
         addRetryStop();
 
+        content->addView(section(tr("Reset")));
+        content->addView(resetCard(g));
+
         content->addView(section(tr("Details")));
         content->addView(details(g));
+
+        // Not while the game runs: its files are open.
+        if (runningGame() != index) {
+            content->addView(section(tr("Remove")));
+            content->addView(removeCard(index));
+        }
     }
 
     brls::View* hero(Game& g)
@@ -488,6 +497,33 @@ class GameTab : public Page
             }
         }
         c->addView(note(lines, 17));
+        return c;
+    }
+
+    // Every setting of the game back to its default: its settings.ini is
+    // deleted, so it starts as after a fresh install (o2n_config_reset).
+    brls::View* resetCard(Game& g)
+    {
+        auto c = card();
+        c->addView(note(tr("Every setting above back to its default"), 17));
+        auto buttons = row();
+        buttons->setMarginTop(14);
+        auto b = button(tr("Reset to defaults"), ButtonKind::Plain, [this, name = g.displayName()] {
+            confirm(
+                tr("Reset all settings of {0} to their defaults?", name), tr("Reset"),
+                [this] {
+                    if (!o2n_config_reset(&cfg, giLoaded, path.c_str())) {
+                        alert(tr("Couldn't reset"), tr("Could not delete {0}.", path));
+                        return;
+                    }
+                    refreshAll();
+                    toast(tr("Settings reset"));
+                },
+                true);
+        });
+        b->setWidth(240);
+        buttons->addView(b);
+        c->addView(buttons);
         return c;
     }
 
