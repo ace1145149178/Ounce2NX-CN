@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 
 namespace o2n::ui
 {
@@ -326,11 +327,51 @@ void addSetting(brls::Box* box, Setting& s)
     box->addView(pair);
 }
 
+
+std::string trNote(const std::string& en)
+{
+    static const char* k[] = {
+        "On", "Off", "Default", "None", "Full",
+        "Lower: lighter, blurrier", "3D only, text stays sharp",
+        "Text gets stretched too", "Lighter than FSR 1", "Sharpest, heaviest",
+        "Drops get a plain stretch", "Plain stretch, text too",
+        "Render resolution is already the lowest",
+        "Must be below the render resolution",
+        "Lowers 3D resolution to hold the FPS limit", "Needs an FPS limit",
+        "Dynamic resolution is off", "Dynamic resolution needs an FPS limit",
+        "Dynamic resolution aims for this", "Dynamic resolution needs a limit",
+        "Less memory, blurrier textures",
+    };
+    for (const char* s : k) {
+        if (en == s) {
+            std::string r = tr(s);
+            return r == s ? en : r;  // keep English if no translation
+        }
+    }
+    // Patterns with sizes/numbers: "%ux%u", "Down to %ux%u to hold %u fps",
+    // "Lowest resolution must be below %ux%u".
+    {
+        unsigned w, h;
+        if (std::sscanf(en.c_str(), "No effect at %ux%u", &w, &h) == 2) {
+            return tr("No effect at {0}x{1}", w, h);
+        }
+        unsigned f;
+        if (std::sscanf(en.c_str(), "Down to %ux%u to hold %u fps", &w, &h, &f) == 3) {
+            return tr("Down to {0}x{1} to hold {2} fps", w, h, f);
+        }
+        if (std::sscanf(en.c_str(), "Lowest resolution must be below %ux%u", &w, &h) == 2) {
+            return tr("Lowest resolution must be below {0}x{1}", w, h);
+        }
+    }
+    return en;
+}
+
 void setNote(Setting& s, const std::string& value, NVGcolor c)
 {
-    s.noteLabel->setText(value);
+    std::string shown = trNote(value);
+    s.noteLabel->setText(shown);
     s.noteLabel->setTextColor(c);
-    s.noteLabel->setVisibility(value.empty() ? brls::Visibility::GONE : brls::Visibility::VISIBLE);
+    s.noteLabel->setVisibility(shown.empty() ? brls::Visibility::GONE : brls::Visibility::VISIBLE);
 }
 
 void toast(const std::string& message)

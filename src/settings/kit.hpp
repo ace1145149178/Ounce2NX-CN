@@ -20,6 +20,11 @@ std::string tr(const char* key, Args&&... args)
     return brls::getStr(std::string("o2n/") + key, std::forward<Args>(args)...);
 }
 
+// A setting note or a selector value from the shared C model, translated by
+// its English text (exact match, then a few sized patterns). Unknown text is
+// returned unchanged.
+std::string trNote(const std::string& en);
+
 namespace color
 {
 NVGcolor background();

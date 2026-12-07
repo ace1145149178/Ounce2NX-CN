@@ -79,7 +79,7 @@ class ConsoleTab : public Page
             return;
         }
         lastLine->setText(game.empty() ? s : game + ": " + s);
-        lastLog->setText(tr("Log: {0}/last.log", dir));
+        lastLog->setText(tr("Log: ") + dir + "/last.log");
         lastLog->setVisibility(brls::Visibility::VISIBLE);
     }
 
@@ -258,8 +258,9 @@ class AboutTab : public Page
 
         content->addView(section(tr("Localization")));
         auto t = card();
-        t->addView(note(tr("This Chinese localization is made by KONG.\n"
-                           "Project page: https://github.com/ace1145149178/Ounce2NX-CN"),
+        t->addView(note(tr("This Chinese localization is made by KONG.") + "\n" +
+                           tr("Project page: ") +
+                           "https://github.com/ace1145149178/Ounce2NX-CN",
                         17));
         content->addView(t);
     }

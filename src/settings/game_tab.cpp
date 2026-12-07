@@ -239,7 +239,7 @@ class GameTab : public Page
         for (uint32_t c = 0; c < o2n_option_row_choices(row); c++) {
             char t[64];
             o2n_option_row_value(gi, &cfg, row, (int)c, t, sizeof(t));
-            v.push_back(t);
+            v.push_back(trNote(t));
         }
         return v;
     }
@@ -365,7 +365,7 @@ class GameTab : public Page
         for (uint32_t i = 0; i < o2n_texture_choices(); i++) {
             char t[16];
             o2n_texture_value(i, t, sizeof(t));
-            v.push_back(t);
+            v.push_back(trNote(t));
         }
         addGraphicsRow(
             tr("Texture size"), v, [this] { return (int)o2n_texture_choice(&cfg); },
