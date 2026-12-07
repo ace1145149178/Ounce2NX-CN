@@ -69,3 +69,7 @@ crash_*.txt
 *.core
 core
 !core/
+
+# runtime files written to the SD card, not the checkout
+ui.ini
+

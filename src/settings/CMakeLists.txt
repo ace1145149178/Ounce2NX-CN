@@ -134,13 +134,13 @@ if(PLATFORM_DESKTOP)
     target_compile_definitions(o2n-settings PRIVATE O2N_UI_DESKTOP=1)
 else()
     set(O2N_ICON "${CMAKE_CURRENT_SOURCE_DIR}/icon.jpg")
-    add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/Ounce2NX.nro"
-        COMMAND ${NX_NACPTOOL_EXE} --create "Ounce2NX settings" "Ounce2NX contributors"
-                "${O2N_VERSION}" o2n-settings.nacp
-        COMMAND ${NX_ELF2NRO_EXE} o2n-settings.elf Ounce2NX.nro --icon=${O2N_ICON}
+    add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/Ounce2NX-cn.nro"
+        COMMAND ${NX_NACPTOOL_EXE} --create "Ounce2NX设置" "Ounce2NX contributors（汉化版）"
+                "${O2N_VERSION}汉化版" o2n-settings.nacp
+        COMMAND ${NX_ELF2NRO_EXE} o2n-settings.elf Ounce2NX-cn.nro --icon=${O2N_ICON}
                 --nacp=o2n-settings.nacp --romfsdir=${O2N_RES}
         DEPENDS o2n-settings "${O2N_RES_STAMP}" "${O2N_ICON}"
         WORKING_DIRECTORY "${CMAKE_BINARY_DIR}"
-        COMMENT "Building Ounce2NX.nro")
-    add_custom_target(o2n_settings_nro ALL DEPENDS "${CMAKE_BINARY_DIR}/Ounce2NX.nro")
+        COMMENT "Building Ounce2NX-cn.nro")
+    add_custom_target(o2n_settings_nro ALL DEPENDS "${CMAKE_BINARY_DIR}/Ounce2NX-cn.nro")
 endif()

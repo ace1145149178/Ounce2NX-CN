@@ -79,7 +79,7 @@ class GameTab : public Page
     void save()
     {
         if (!o2n_config_save(&cfg, path.c_str())) {
-            alert("Couldn't save", "Could not write " + path + ".");
+            alert(tr("Couldn't save"), tr("Could not write {0}.", path));
         }
         refreshAll();
     }
@@ -95,8 +95,8 @@ class GameTab : public Page
             auto c = card();
             c->setMarginTop(16);
             c->setBorderColor(color::warn());
-            c->addView(text("Running", 20, color::warn()));
-            auto n = note("Close the game from the HOME menu to apply changes.");
+            c->addView(text(tr("Running"), 20, color::warn()));
+            auto n = note(tr("Close the game from the HOME menu to apply changes."));
             n->setMarginTop(4);
             c->addView(n);
             content->addView(c);
@@ -105,7 +105,7 @@ class GameTab : public Page
         // Graphics: the render resolution (both modes), how it reaches the
         // screen, the FPS limit, dynamic resolution and its floor, the
         // texture size, then the game's other shader swaps.
-        content->addView(section("Graphics"));
+        content->addView(section(tr("Graphics")));
         bool sized = g.hasInfo && o2n_graphics_rows(gi);
         if (sized) {
             addRenderRow();
@@ -128,7 +128,7 @@ class GameTab : public Page
             other |= !rows[r].swaps;
         }
         if (other) {
-            content->addView(section("Game options"));
+            content->addView(section(tr("Game options")));
             for (uint32_t r = 0; r < nrows; r++) {
                 if (!rows[r].swaps) {
                     addOptionRow(r);
@@ -136,25 +136,25 @@ class GameTab : public Page
             }
         }
 
-        content->addView(section("Extras"));
-        addBool("Status overlay", &cfg.overlay, "FPS, memory and log on screen");
-        addBool("Video recording", &cfg.video_capture, "Hold Capture to record. Uses 96 MiB");
+        content->addView(section(tr("Extras")));
+        addBool(tr("Status overlay"), &cfg.overlay, tr("FPS, memory and log on screen"));
+        addBool(tr("Video recording"), &cfg.video_capture, tr("Hold Capture to record. Uses 96 MiB"));
 
-        content->addView(section("Troubleshooting"));
-        addBool("Diagnostics", &cfg.diagnostics,
-                "Start-up tests, GPU timings and dumps in the log. Heavy, pauses at dumps");
-        addBool("Per-draw GPU timing", &cfg.draw_timing,
-                "Times each draw in 1 of 150 frames (those run slower)");
-        addBool("Glitch capture", &cfg.draw_dump_sticks,
-                "Press both sticks at a glitch to save those frames. Once per start; picture "
-                "freezes a few seconds");
+        content->addView(section(tr("Troubleshooting")));
+        addBool(tr("Diagnostics"), &cfg.diagnostics,
+                tr("Start-up tests, GPU timings and dumps in the log. Heavy, pauses at dumps"));
+        addBool(tr("Per-draw GPU timing"), &cfg.draw_timing,
+                tr("Times each draw in 1 of 150 frames (those run slower)"));
+        addBool(tr("Glitch capture"), &cfg.draw_dump_sticks,
+                tr("Press both sticks at a glitch to save those frames. Once per start; picture "
+                   "freezes a few seconds"));
         addLogLevel();
-        addTrace("System call log", &cfg.svc_trace);
-        addTrace("Service call log", &cfg.ipc_trace);
+        addTrace(tr("System call log"), &cfg.svc_trace);
+        addTrace(tr("Service call log"), &cfg.ipc_trace);
         addBootStop();
         addRetryStop();
 
-        content->addView(section("Details"));
+        content->addView(section(tr("Details")));
         content->addView(details(g));
     }
 
@@ -167,15 +167,15 @@ class GameTab : public Page
         name->setSingleLine(true);
         name->setShrink(1);
         top->addView(name);
-        brls::Box* state = !g.hasInfo              ? pill("Not set up", color::bad())
-                           : runningGame() == index ? pill("Running", color::warn())
-                                                    : pill("Installed", color::good());
+        brls::Box* state = !g.hasInfo              ? pill(tr("Not set up"), color::bad())
+                           : runningGame() == index ? pill(tr("Running"), color::warn())
+                                                    : pill(tr("Installed"), color::good());
         state->setShrink(0);
         state->setMarginLeft(16);
         top->addView(state);
         c->addView(top);
-        auto s = note(g.hasInfo ? "Title ID " + hex16(g.info->title_id)
-                                : "game.ini missing. Upload again with sdftp.py push-game",
+        auto s = note(g.hasInfo ? tr("Title ID {0}", hex16(g.info->title_id))
+                                : tr("game.ini missing. Upload again with sdftp.py push-game"),
                       17);
         s->setMarginTop(4);
         c->addView(s);
@@ -188,6 +188,10 @@ class GameTab : public Page
         Setting& s = settings.back();
         char title[96];
         o2n_option_row_title(gi, &rows[r], title, sizeof(title));
+        {
+            std::string tt = trNote(title);
+            std::snprintf(title, sizeof(title), "%s", tt.c_str());
+        }
         const O2nOptionRow* row = &rows[r];
         if (!row->group) {
             auto cell = new brls::BooleanCell();
@@ -230,7 +234,7 @@ class GameTab : public Page
         for (uint32_t c = 0; c < o2n_option_row_choices(row); c++) {
             char t[64];
             o2n_option_row_value(gi, &cfg, row, (int)c, t, sizeof(t));
-            v.push_back(t);
+            v.push_back(trNote(t));
         }
         return v;
     }
@@ -242,10 +246,10 @@ class GameTab : public Page
         std::vector<std::string> v;
         for (uint32_t i = 0; i < o2n_fps_choice_count(giLoaded); i++) {
             uint32_t f = o2n_fps_choice_value(giLoaded, i);
-            v.push_back(f ? std::to_string(f) + " fps" : "Off");
+            v.push_back(f ? std::to_string(f) + tr(" fps") : tr("Off"));
         }
         auto cell = new brls::SelectorCell();
-        cell->init("FPS limit", v, (int)o2n_fps_choice_index(giLoaded, cfg.fps_limit),
+        cell->init(tr("FPS limit"), v, (int)o2n_fps_choice_index(giLoaded, cfg.fps_limit),
                    [this](int i) {
                        cfg.fps_limit = o2n_fps_choice_value(giLoaded, (uint32_t)i);
                        save();
@@ -299,7 +303,7 @@ class GameTab : public Page
     void addRenderRow()
     {
         addGraphicsRow(
-            "Render resolution", sizes(0), [this] { return (int)o2n_render_choice(gi, &cfg); },
+            tr("Render resolution"), sizes(0), [this] { return (int)o2n_render_choice(gi, &cfg); },
             [this](int i) { o2n_render_set(gi, &cfg, (uint32_t)i); },
             [this](char* n, size_t sz) { o2n_render_note(gi, &cfg, n, sz); },
             [] { return false; });
@@ -314,7 +318,7 @@ class GameTab : public Page
             v.push_back(t);
         }
         addGraphicsRow(
-            "Upscaling", v, [this] { return (int)o2n_upscale_choice(gi, &cfg); },
+            tr("Upscaling"), v, [this] { return (int)o2n_upscale_choice(gi, &cfg); },
             [this](int i) { o2n_upscale_set(gi, &cfg, (uint32_t)i); },
             [this](char* n, size_t sz) { o2n_upscale_note(gi, &cfg, n, sz); },
             [this] { return o2n_upscale_inactive(gi, &cfg); });
@@ -327,7 +331,7 @@ class GameTab : public Page
         settings.emplace_back();
         Setting& s = settings.back();
         auto cell = new brls::BooleanCell();
-        cell->init("Dynamic resolution", cfg.dynamic, [this](bool on) {
+        cell->init(tr("Dynamic resolution"), cfg.dynamic, [this](bool on) {
             cfg.dynamic = on;
             save();
         });
@@ -344,7 +348,7 @@ class GameTab : public Page
     void addFloorRow()
     {
         addGraphicsRow(
-            "Lowest resolution", sizes(1), [this] { return (int)o2n_floor_choice(gi, &cfg); },
+            tr("Lowest resolution"), sizes(1), [this] { return (int)o2n_floor_choice(gi, &cfg); },
             [this](int i) { o2n_floor_set(gi, &cfg, (uint32_t)i); },
             [this](char* n, size_t sz) { o2n_floor_note(gi, &cfg, n, sz); },
             [this] { return o2n_floor_inactive(gi, &cfg); });
@@ -356,10 +360,10 @@ class GameTab : public Page
         for (uint32_t i = 0; i < o2n_texture_choices(); i++) {
             char t[16];
             o2n_texture_value(i, t, sizeof(t));
-            v.push_back(t);
+            v.push_back(trNote(t));
         }
         addGraphicsRow(
-            "Texture size", v, [this] { return (int)o2n_texture_choice(&cfg); },
+            tr("Texture size"), v, [this] { return (int)o2n_texture_choice(&cfg); },
             [this](int i) { o2n_texture_set(&cfg, (uint32_t)i); },
             [this](char* n, size_t sz) { o2n_texture_note(&cfg, n, sz); },
             [] { return false; });
@@ -404,10 +408,14 @@ class GameTab : public Page
     void addLogLevel()
     {
         /* The list starts with Off (O2N_LOG_OFF, -1). */
-        addSelector("Log detail", LOG_LEVELS, [this] { return cfg.log_level + 1; },
+        std::vector<std::string> levels;
+        for (const std::string& s : LOG_LEVELS) {
+            levels.push_back(tr(s.c_str()));
+        }
+        addSelector(tr("Log detail"), levels, [this] { return cfg.log_level + 1; },
                     [this](int i) { cfg.log_level = i - 1; },
                     [] {
-                        return std::string("Off writes no logs");
+                        return tr("Off writes no logs");
                     });
     }
 
@@ -420,14 +428,18 @@ class GameTab : public Page
         addSelector(title, v, [mode] { return (int)*mode; },
                     [mode](int i) { *mode = (O2nTraceMode)i; },
                     [] {
-                        return std::string("First: each call once + failures. All: every call "
-                                           "(slow)");
+                        return tr("First: each call once + failures. All: every call "
+                                  "(slow)");
                     });
     }
 
     void addBootStop()
     {
-        addSelector("Start mode", START_MODES, [this] { return (int)cfg.boot_stop; },
+        std::vector<std::string> modes;
+        for (const std::string& s : START_MODES) {
+            modes.push_back(tr(s.c_str()));
+        }
+        addSelector(tr("Start mode"), modes, [this] { return (int)cfg.boot_stop; },
                     [this](int i) { cfg.boot_stop = (O2nBootStop)i; },
                     [] { return std::string(); });
     }
@@ -437,14 +449,14 @@ class GameTab : public Page
         std::vector<std::string> v;
         for (uint32_t i = 0; i < o2n_retry_choice_count(); i++) {
             uint32_t n = o2n_retry_choice_value(i);
-            v.push_back(n ? "After " + std::to_string(n) : "Off");
+            v.push_back(n ? tr("After {0}", n) : tr("Off"));
         }
-        addSelector("Stop on repeated errors", v,
+        addSelector(tr("Stop on repeated errors"), v,
                     [this] { return (int)o2n_retry_choice_index(cfg.retry_stop); },
                     [this](int i) { cfg.retry_stop = o2n_retry_choice_value((uint32_t)i); },
                     [this] {
                         return std::string(cfg.retry_stop
-                                               ? "Ends the game after this many failures in a row"
+                                               ? tr("Ends the game after this many failures in a row")
                                                : "");
                     });
     }
@@ -454,12 +466,12 @@ class GameTab : public Page
         auto c = card();
         char err[160];
         static O2nDump d;
-        std::string lines = "Folder: " + g.folder;
+        std::string lines = tr("Folder: {0}", g.folder);
         if (o2n_dump_discover(g.dir().c_str(), &d, err, sizeof(err)) != 0) {
-            lines += std::string("\nGame files: ") + err;
+            lines += tr("\nGame files: ") + err;
         } else {
-            lines += "\nExeFS version " + std::to_string(d.exefs_version) + ", RomFS " +
-                     (d.romfs[0] ? "found" : "missing") + "\nModules:";
+            lines += tr("\nExeFS version {0}, RomFS ", d.exefs_version) +
+                     (d.romfs[0] ? tr("found") : tr("missing")) + tr("\nModules:");
             for (uint32_t k = 0; k < d.module_count; k++) {
                 lines += std::string(" ") + d.modules[k];
             }
@@ -472,14 +484,11 @@ class GameTab : public Page
             }
             O2nNpdm npdm;
             if (n && o2n_npdm_parse(buf, n, &npdm, err, sizeof(err)) == 0) {
-                char t[200];
-                std::snprintf(t, sizeof(t),
-                              "\nMade for %s. Main thread: priority %u, core %u, stack 0x%x",
-                              npdm.switch2 ? "Switch 2" : "Switch 1", npdm.main_priority,
-                              npdm.main_core, npdm.main_stack_size);
-                lines += t;
+                lines += tr("\nMade for {0}. Main thread: priority {1}, core {2}, stack 0x{3:x}",
+                            npdm.switch2 ? "Switch 2" : "Switch 1", npdm.main_priority,
+                            npdm.main_core, npdm.main_stack_size);
             } else {
-                lines += std::string("\nmain.npdm: ") + (n ? err : "cannot read");
+                lines += tr("\nmain.npdm: ") + (n ? err : tr("cannot read"));
             }
         }
         c->addView(note(lines, 17));
@@ -488,8 +497,8 @@ class GameTab : public Page
 
     void noRoom()
     {
-        alert("Too many options", "settings.ini holds at most " + std::to_string(O2N_OPTION_MAX) +
-                                      " option choices.");
+        alert(tr("Too many options"),
+              tr("settings.ini holds at most {0} option choices.", O2N_OPTION_MAX));
     }
 
 };

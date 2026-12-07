@@ -109,4 +109,23 @@ std::string hex16(uint64_t v)
     std::snprintf(b, sizeof(b), "%016llX", (unsigned long long)v);
     return b;
 }
+
+std::string uiLanguage()
+{
+    std::string s = readText(root() + "/ui.ini", 128);
+    if (s.rfind("language = ", 0) == 0) {
+        s.erase(0, 11);
+    }
+    return s == "zh-CN" || s == "en-US" ? s : "auto";
+}
+
+void setUiLanguage(const std::string& value)
+{
+    FILE* f = std::fopen((root() + "/ui.ini").c_str(), "w");
+    if (!f) {
+        return;
+    }
+    std::fprintf(f, "language = %s\n", value.c_str());
+    std::fclose(f);
+}
 }

@@ -25,29 +25,32 @@ namespace
 // borealis keeps the default font from its first use.
 void useStandardFont()
 {
-    PlFontData standard;
-    if (R_FAILED(plGetSharedFontByType(&standard, PlSharedFontType_Standard))) {
-        return;
-    }
-    std::vector<int> fallbacks;
-    for (const std::string& name :
-         {brls::FONT_CHINESE_SIMPLIFIED, brls::FONT_CHINESE_SIMPLIFIED_EXT,
-          brls::FONT_CHINESE_TRADITIONAL, brls::FONT_KOREAN_REGULAR, brls::FONT_SWITCH_ICONS,
-          brls::FONT_MATERIAL_ICONS}) {
-        int handle = brls::Application::getFont(name);
-        if (handle != brls::FONT_INVALID) {
-            fallbacks.push_back(handle);
-        }
-    }
-    // The shared font memory is the system's and stays mapped.
-    if (!brls::Application::loadFontFromMemory(brls::FONT_CHINESE_SIMPLIFIED, standard.address,
-                                               standard.size, false)) {
+    // The main font must be the Simplified Chinese system font: it carries the
+    // Simplified-only glyphs (for example 启 U+542F) that the Standard
+    // (Japanese) font lacks. borealis already loaded it as
+    // FONT_CHINESE_SIMPLIFIED; here the Standard font and the other system
+    // fonts are added as fallbacks, so a glyph the Simplified font lacks
+    // still shows.
+    int font = brls::Application::getFont(brls::FONT_CHINESE_SIMPLIFIED);
+    if (font == brls::FONT_INVALID) {
         return;
     }
     NVGcontext* vg = brls::Application::getNVGContext();
-    int font = brls::Application::getFont(brls::FONT_CHINESE_SIMPLIFIED);
-    for (int handle : fallbacks) {
-        nvgAddFallbackFontId(vg, font, handle);
+    PlFontData standard;
+    if (R_SUCCEEDED(plGetSharedFontByType(&standard, PlSharedFontType_Standard))) {
+        if (brls::Application::loadFontFromMemory("o2n-standard", standard.address,
+                                                   standard.size, false)) {
+            nvgAddFallbackFontId(vg, font, brls::Application::getFont("o2n-standard"));
+        }
+    }
+    for (const std::string& name :
+         {brls::FONT_REGULAR, brls::FONT_CHINESE_SIMPLIFIED_EXT,
+          brls::FONT_CHINESE_TRADITIONAL, brls::FONT_KOREAN_REGULAR, brls::FONT_SWITCH_ICONS,
+          brls::FONT_MATERIAL_ICONS}) {
+        int handle = brls::Application::getFont(name);
+        if (handle != brls::FONT_INVALID && handle != font) {
+            nvgAddFallbackFontId(vg, font, handle);
+        }
     }
 }
 }
@@ -62,7 +65,11 @@ int main(int argc, char* argv[])
     }
     o2n::ui::loadGames();
 
-    brls::Platform::APP_LOCALE_DEFAULT = brls::LOCALE_EN_US;
+    const std::string lang = o2n::ui::uiLanguage();
+    brls::Platform::APP_LOCALE_DEFAULT =
+        lang == "zh-CN" ? brls::LOCALE_ZH_CN
+        : lang == "en-US" ? brls::LOCALE_EN_US
+                           : brls::LOCALE_AUTO;
     if (!brls::Application::init()) {
         brls::Logger::error("borealis did not start");
         return EXIT_FAILURE;
