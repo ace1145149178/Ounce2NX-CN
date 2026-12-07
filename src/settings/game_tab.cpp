@@ -197,6 +197,10 @@ class GameTab : public Page
         Setting& s = settings.back();
         char title[96];
         o2n_option_row_title(gi, &rows[r], title, sizeof(title));
+        {
+            std::string tt = trNote(title);
+            std::snprintf(title, sizeof(title), "%s", tt.c_str());
+        }
         const O2nOptionRow* row = &rows[r];
         if (!row->group) {
             auto cell = new brls::BooleanCell();
