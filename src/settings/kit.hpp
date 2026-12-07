@@ -3,12 +3,23 @@
 #pragma once
 
 #include <borealis.hpp>
+#include <borealis/core/i18n.hpp>
 
 #include <functional>
 #include <string>
+#include <utility>
 
 namespace o2n::ui
 {
+
+// A UI string, keyed by its English text; see res/i18n/<locale>/o2n.json.
+// A key with no translation falls back to the English text itself.
+template <typename... Args>
+std::string tr(const char* key, Args&&... args)
+{
+    return brls::getStr(std::string("o2n/") + key, std::forward<Args>(args)...);
+}
+
 namespace color
 {
 NVGcolor background();

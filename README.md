@@ -1,5 +1,37 @@
 # Ounce2NX
 
+## 汉化版说明 / About this build
+
+本仓库是 [Ounce2NX 原仓库](https://github.com/ace1145149178/Ounce2NX) 的汉化分支，由 KONG 汉化。
+与原版相比，仅修改了 Switch 设置应用（`Ounce2NX.nro`）的界面文本与语言支持，以及 hbmenu 中显示的应用信息；
+桌面程序、运行时和游戏相关文件均未改动。
+
+主要改动：
+
+- 设置应用支持中英双语：默认跟随 Switch 系统语言，也可在 **System → Language** 中手动选择
+  （跟随系统 / 简体中文 / English，重启后生效）。
+- 设置应用内全部界面文案提供中文翻译，未翻译的部分自动回退英文。
+- **About** 页新增汉化说明板块。
+- hbmenu 中 NRO 的作者名显示为 `Ounce2NX contributors（汉化版）`，版本显示为 `0.1.2汉化版`。
+
+汉化版项目地址：https://github.com/ace1145149178/Ounce2NX-CN
+
+---
+
+This repository is a Chinese localization fork of the [original Ounce2NX repository](https://github.com/ace1145149178/Ounce2NX), by KONG.
+Compared with the original, only the Switch settings app (`Ounce2NX.nro`) UI text and language support, and the app info shown in hbmenu, are changed. The desktop app, the runtime and all game-related files are untouched.
+
+Changes:
+
+- The settings app is bilingual: it follows the Switch system language by default, and can be set manually under **System → Language** (Follow system / 简体中文 / English; takes effect after a restart).
+- All settings app UI strings have Chinese translations; anything untranslated falls back to English.
+- A localization note was added to the **About** tab.
+- In hbmenu the NRO author is shown as `Ounce2NX contributors（汉化版）` and the version as `0.1.2汉化版`.
+
+Localization fork: https://github.com/ace1145149178/Ounce2NX-CN
+
+---
+
 Ounce2NX runs Switch 2 games natively on a Switch 1, from your own game
 dumps. Each game gets its own installable NSP.
 

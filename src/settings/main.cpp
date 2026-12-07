@@ -62,7 +62,11 @@ int main(int argc, char* argv[])
     }
     o2n::ui::loadGames();
 
-    brls::Platform::APP_LOCALE_DEFAULT = brls::LOCALE_EN_US;
+    const std::string lang = o2n::ui::uiLanguage();
+    brls::Platform::APP_LOCALE_DEFAULT =
+        lang == "zh-CN" ? brls::LOCALE_ZH_CN
+        : lang == "en-US" ? brls::LOCALE_EN_US
+                           : brls::LOCALE_AUTO;
     if (!brls::Application::init()) {
         brls::Logger::error("borealis did not start");
         return EXIT_FAILURE;

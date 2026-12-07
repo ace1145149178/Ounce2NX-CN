@@ -41,4 +41,8 @@ int runningGame();
 // Text of a small file (at most `limit` bytes); empty when missing.
 std::string readText(const std::string& path, size_t limit = 4096);
 std::string hex16(uint64_t v);
+
+// The UI language: "auto" (the console's), "zh-CN" or "en-US".
+std::string uiLanguage();
+void setUiLanguage(const std::string& value);
 }
