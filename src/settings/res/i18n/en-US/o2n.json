@@ -245,5 +245,18 @@
   "Simpler distant scenery, lighter": "Simpler distant scenery, lighter",
   "Simplest distant scenery, lightest": "Simplest distant scenery, lightest",
   "Uses ~260 MiB": "Uses ~260 MiB",
-  "Uses ~384 MiB": "Uses ~384 MiB"
+  "Uses ~384 MiB": "Uses ~384 MiB",
+  "Ambient occlusion": "Ambient occlusion",
+  "Anisotropic filtering": "Anisotropic filtering",
+  "Anti-aliasing": "Anti-aliasing",
+  "Audio filters": "Audio filters",
+  "Indirect lighting": "Indirect lighting",
+  "Large shadow map": "Large shadow map",
+  "Level of detail": "Level of detail",
+  "Motion blur": "Motion blur",
+  "Nearby shadow map": "Nearby shadow map",
+  "Screen reflections": "Screen reflections",
+  "Shadow distance": "Shadow distance",
+  "Shadow map": "Shadow map",
+  "Volumetric fog": "Volumetric fog"
 }

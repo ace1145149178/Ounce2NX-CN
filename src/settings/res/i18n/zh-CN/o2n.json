@@ -209,7 +209,7 @@
   "Shadow map: 2048 (the game's)": "阴影贴图：2048（游戏默认）",
   "Shadow map: 512": "阴影贴图：512",
   "Shadow map: Off": "阴影贴图：关闭",
-  "Smoother saving": "更平顺的存档",
+  "Smoother saving": "更顺畅的存档",
   "Upscaling: Bilinear": "画面放大：双线性",
   "Upscaling: Bilinear + sharpening": "画面放大：双线性+锐化",
   "Upscaling: FSR 1": "画面放大：FSR 1",
@@ -245,5 +245,18 @@
   "Simpler distant scenery, lighter": "远处景物更简单，更轻量",
   "Simplest distant scenery, lightest": "远处景物最简单，最轻量",
   "Uses ~260 MiB": "占用约 260 MiB",
-  "Uses ~384 MiB": "占用约 384 MiB"
+  "Uses ~384 MiB": "占用约 384 MiB",
+  "Ambient occlusion": "环境光遮蔽",
+  "Anisotropic filtering": "各向异性过滤",
+  "Anti-aliasing": "抗锯齿",
+  "Audio filters": "音频滤镜",
+  "Indirect lighting": "间接光照",
+  "Large shadow map": "大阴影贴图",
+  "Level of detail": "细节级别",
+  "Motion blur": "动态模糊",
+  "Nearby shadow map": "近处阴影贴图",
+  "Screen reflections": "屏幕反射",
+  "Shadow distance": "阴影距离",
+  "Shadow map": "阴影贴图",
+  "Volumetric fog": "体积雾"
 }
