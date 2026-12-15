@@ -258,5 +258,18 @@
   "Screen reflections": "Screen reflections",
   "Shadow distance": "Shadow distance",
   "Shadow map": "Shadow map",
-  "Volumetric fog": "Volumetric fog"
+  "Volumetric fog": "Volumetric fog",
+  "Texture detail": "Texture detail",
+  "Texture detail: Full": "Texture detail: Full",
+  "Texture detail: 512": "Texture detail: 512",
+  "Texture detail: 512 colour": "Texture detail: 512 colour",
+  "Texture detail: 256": "Texture detail: 256",
+  "Texture detail: 256 colour": "Texture detail: 256 colour",
+  "Texture detail: 128": "Texture detail: 128",
+  "The game's own sizes, most memory": "The game's own sizes, most memory",
+  "Sharper, much more memory": "Sharper, much more memory",
+  "Colour textures at 512, the rest at 256": "Colour textures at 512, the rest at 256",
+  "Sharper, more memory": "Sharper, more memory",
+  "Colour textures at 256, the rest at 128": "Colour textures at 256, the rest at 128",
+  "Least memory": "Least memory"
 }

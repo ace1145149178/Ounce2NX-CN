@@ -258,5 +258,18 @@
   "Screen reflections": "屏幕反射",
   "Shadow distance": "阴影距离",
   "Shadow map": "阴影贴图",
-  "Volumetric fog": "体积雾"
+  "Volumetric fog": "体积雾",
+  "Texture detail": "纹理细节",
+  "Texture detail: Full": "纹理细节：完整",
+  "Texture detail: 512": "纹理细节：512",
+  "Texture detail: 512 colour": "纹理细节：512（彩色）",
+  "Texture detail: 256": "纹理细节：256",
+  "Texture detail: 256 colour": "纹理细节：256（彩色）",
+  "Texture detail: 128": "纹理细节：128",
+  "The game's own sizes, most memory": "游戏原本的尺寸，最占内存",
+  "Sharper, much more memory": "更清晰，内存占用大幅增加",
+  "Colour textures at 512, the rest at 256": "彩色纹理 512，其余 256",
+  "Sharper, more memory": "更清晰，占用更多内存",
+  "Colour textures at 256, the rest at 128": "彩色纹理 256，其余 128",
+  "Least memory": "最省内存"
 }
