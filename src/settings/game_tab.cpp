@@ -121,7 +121,7 @@ class GameTab : public Page
             addFloorRow();
         }
         addTextureRow();
-        addBool("RAM compression", &cfg.ram_compression, "More free memory, short pauses");
+        addBool(tr("RAM compression"), &cfg.ram_compression, tr("More free memory, short pauses"));
         addFourthCore();
         for (uint32_t r = 0; r < nrows; r++) {
             if (rows[r].swaps) {
@@ -422,7 +422,11 @@ class GameTab : public Page
 
     void addFourthCore()
     {
-        addSelector("4th CPU core", FOURTH_CORE,
+        std::vector<std::string> cores;
+        for (const std::string& s : FOURTH_CORE) {
+            cores.push_back(tr(s.c_str()));
+        }
+        addSelector(tr("4th CPU core"), cores,
                     [this] {
                         for (int i = 0; i < (int)FOURTH_CORE.size(); i++) {
                             if (FOURTH_CORE_VALUE[i] == cfg.fourth_core) {

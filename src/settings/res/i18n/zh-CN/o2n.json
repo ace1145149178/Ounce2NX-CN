@@ -284,5 +284,17 @@
   "Shadow map: 344": "阴影贴图：344",
   "Shadow map: 688": "阴影贴图：688",
   "Sharper, light": "更清晰，更轻量",
-  "Stays at 30 fps; slow scenes run slower": "保持 30 fps；慢场景会变慢"
+  "Stays at 30 fps; slow scenes run slower": "保持 30 fps；慢场景会变慢",
+  "RAM compression": "内存压缩",
+  "More free memory, short pauses": "更多可用内存，会有短暂卡顿",
+  "4th CPU core": "第四 CPU 核心",
+  "Runtime": "运行时",
+  "Runtime + game": "运行时 + 游戏",
+  "Check for a new localization release": "检查汉化版新版本",
+  "Check for update": "检查更新",
+  "Checking for updates...": "正在检查更新...",
+  "Update downloaded": "更新已下载",
+  "Version {0} is ready. Exit and reopen this app to install it.": "版本 {0} 已就绪。请退出并重新打开本应用以完成安装。",
+  "Already up to date": "已是最新版本",
+  "Update check failed": "检查更新失败"
 }

@@ -284,5 +284,17 @@
   "Shadow map: 344": "Shadow map: 344",
   "Shadow map: 688": "Shadow map: 688",
   "Sharper, light": "Sharper, light",
-  "Stays at 30 fps; slow scenes run slower": "Stays at 30 fps; slow scenes run slower"
+  "Stays at 30 fps; slow scenes run slower": "Stays at 30 fps; slow scenes run slower",
+  "RAM compression": "RAM compression",
+  "More free memory, short pauses": "More free memory, short pauses",
+  "4th CPU core": "4th CPU core",
+  "Runtime": "Runtime",
+  "Runtime + game": "Runtime + game",
+  "Check for a new localization release": "Check for a new localization release",
+  "Check for update": "Check for update",
+  "Checking for updates...": "Checking for updates...",
+  "Update downloaded": "Update downloaded",
+  "Version {0} is ready. Exit and reopen this app to install it.": "Version {0} is ready. Exit and reopen this app to install it.",
+  "Already up to date": "Already up to date",
+  "Update check failed": "Update check failed"
 }

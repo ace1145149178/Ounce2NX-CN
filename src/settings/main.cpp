@@ -10,6 +10,7 @@
 #include "kit.hpp"
 #include "screens.hpp"
 #include "script.hpp"
+#include "updater.hpp"
 
 #ifdef __SWITCH__
 #include <switch.h>
@@ -25,28 +26,21 @@ namespace
 // borealis keeps the default font from its first use.
 void useStandardFont()
 {
-    // The main font must be the Simplified Chinese system font: it carries the
-    // Simplified-only glyphs (for example 启 U+542F) that the Standard
-    // (Japanese) font lacks. borealis already loaded it as
-    // FONT_CHINESE_SIMPLIFIED; here the Standard font and the other system
-    // fonts are added as fallbacks, so a glyph the Simplified font lacks
-    // still shows.
+    // borealis already made the Simplified Chinese system font the default on
+    // the console (getDefaultFont()), with the other system fonts as fallbacks.
+    // The upstream code overwrites FONT_CHINESE_SIMPLIFIED with the Standard
+    // (Japanese) font, which lacks Simplified-only glyphs (检, 启, ...) and
+    // shows '?' for them. Do NOT overwrite it: keep the real Simplified font.
+    // Extend its fallback chain with the remaining system fonts so any glyph
+    // the base Simplified font lacks (e.g. rare characters) still resolves.
     int font = brls::Application::getFont(brls::FONT_CHINESE_SIMPLIFIED);
     if (font == brls::FONT_INVALID) {
         return;
     }
     NVGcontext* vg = brls::Application::getNVGContext();
-    PlFontData standard;
-    if (R_SUCCEEDED(plGetSharedFontByType(&standard, PlSharedFontType_Standard))) {
-        if (brls::Application::loadFontFromMemory("o2n-standard", standard.address,
-                                                   standard.size, false)) {
-            nvgAddFallbackFontId(vg, font, brls::Application::getFont("o2n-standard"));
-        }
-    }
     for (const std::string& name :
-         {brls::FONT_REGULAR, brls::FONT_CHINESE_SIMPLIFIED_EXT,
-          brls::FONT_CHINESE_TRADITIONAL, brls::FONT_KOREAN_REGULAR, brls::FONT_SWITCH_ICONS,
-          brls::FONT_MATERIAL_ICONS}) {
+         {brls::FONT_CHINESE_SIMPLIFIED_EXT, brls::FONT_CHINESE_TRADITIONAL,
+          brls::FONT_KOREAN_REGULAR, brls::FONT_SWITCH_ICONS, brls::FONT_MATERIAL_ICONS}) {
         int handle = brls::Application::getFont(name);
         if (handle != brls::FONT_INVALID && handle != font) {
             nvgAddFallbackFontId(vg, font, handle);
@@ -58,12 +52,20 @@ void useStandardFont()
 
 int main(int argc, char* argv[])
 {
+    o2n::ui::updater::setSelfArg(argc > 0 ? argv[0] : nullptr);
     for (int i = 1; i < argc; i++) {
         if (std::strcmp(argv[i], "-d") == 0) {
             brls::Logger::setLogLevel(brls::LogLevel::LOG_DEBUG);
         }
     }
     o2n::ui::loadGames();
+
+#ifdef __SWITCH__
+    // A launch that reaches here means the previous update (if any) booted.
+    o2n::ui::updater::confirmRunning();
+    // Apply a staged update downloaded by the System page's check-for-update.
+    o2n::ui::updater::applyPending();
+#endif
 
     const std::string lang = o2n::ui::uiLanguage();
     brls::Platform::APP_LOCALE_DEFAULT =
