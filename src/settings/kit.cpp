@@ -424,6 +424,20 @@ std::string trNote(const std::string& en)
         "Dynamic resolution aims for this",
         "Dynamic resolution needs a limit",
         "Less memory, blurrier textures",
+        // 0.1.5 additions.
+        "Coarser terrain and models from a quarter of the distance",
+        "Coarser terrain and models from half the distance",
+        "Disables shadows",
+        "Drops to 20 fps after a slow frame",
+        "Frame rate mode",
+        "Frame rate mode: Game's choice",
+        "Frame rate mode: Hold 30 fps",
+        "SMAA",
+        "Shadow map: 1368 (the game's)",
+        "Shadow map: 344",
+        "Shadow map: 688",
+        "Sharper, light",
+        "Stays at 30 fps; slow scenes run slower",
         // Texture detail (0.1.4) option group and its notes.
         "Texture detail: Full",
         "Texture detail: 512",
@@ -459,8 +473,9 @@ std::string trNote(const std::string& en)
             return r == s ? en : r;  // keep English if no translation
         }
     }
-        if (en == "Shadow distance: 3/4") return "阴影距离：3/4";
-        if (en == "Shadow distance: 1/2") return "阴影距离：1/2";
+    // Keys containing '/' cannot be JSON pointers; map them here.
+    if (en == "Shadow distance: 1/2") return "阴影距离：1/2";
+    if (en == "Shadow distance: 3/4") return "阴影距离：3/4";
     // Patterns with sizes/numbers: "%ux%u", "Down to %ux%u to hold %u fps",
     // "Lowest resolution must be below %ux%u".
     {

@@ -271,5 +271,18 @@
   "Colour textures at 512, the rest at 256": "Colour textures at 512, the rest at 256",
   "Sharper, more memory": "Sharper, more memory",
   "Colour textures at 256, the rest at 128": "Colour textures at 256, the rest at 128",
-  "Least memory": "Least memory"
+  "Least memory": "Least memory",
+  "Coarser terrain and models from a quarter of the distance": "Coarser terrain and models from a quarter of the distance",
+  "Coarser terrain and models from half the distance": "Coarser terrain and models from half the distance",
+  "Disables shadows": "Disables shadows",
+  "Drops to 20 fps after a slow frame": "Drops to 20 fps after a slow frame",
+  "Frame rate mode": "Frame rate mode",
+  "Frame rate mode: Game's choice": "Frame rate mode: Game's choice",
+  "Frame rate mode: Hold 30 fps": "Frame rate mode: Hold 30 fps",
+  "SMAA": "SMAA",
+  "Shadow map: 1368 (the game's)": "Shadow map: 1368 (the game's)",
+  "Shadow map: 344": "Shadow map: 344",
+  "Shadow map: 688": "Shadow map: 688",
+  "Sharper, light": "Sharper, light",
+  "Stays at 30 fps; slow scenes run slower": "Stays at 30 fps; slow scenes run slower"
 }

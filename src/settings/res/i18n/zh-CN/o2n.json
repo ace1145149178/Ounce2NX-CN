@@ -271,5 +271,18 @@
   "Colour textures at 512, the rest at 256": "彩色纹理 512，其余 256",
   "Sharper, more memory": "更清晰，占用更多内存",
   "Colour textures at 256, the rest at 128": "彩色纹理 256，其余 128",
-  "Least memory": "最省内存"
+  "Least memory": "最省内存",
+  "Coarser terrain and models from a quarter of the distance": "更粗糙的地形与模型（四分之一距离起）",
+  "Coarser terrain and models from half the distance": "更粗糙的地形与模型（一半距离起）",
+  "Disables shadows": "关闭阴影",
+  "Drops to 20 fps after a slow frame": "出现慢帧后降至 20 fps",
+  "Frame rate mode": "帧率模式",
+  "Frame rate mode: Game's choice": "帧率模式：游戏决定",
+  "Frame rate mode: Hold 30 fps": "帧率模式：保持 30 fps",
+  "SMAA": "SMAA 抗锯齿",
+  "Shadow map: 1368 (the game's)": "阴影贴图：1368（游戏默认）",
+  "Shadow map: 344": "阴影贴图：344",
+  "Shadow map: 688": "阴影贴图：688",
+  "Sharper, light": "更清晰，更轻量",
+  "Stays at 30 fps; slow scenes run slower": "保持 30 fps；慢场景会变慢"
 }
