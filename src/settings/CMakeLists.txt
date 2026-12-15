@@ -128,7 +128,6 @@ set(O2N_UI_SOURCES
     game_tab.cpp
     console_tab.cpp
     remove_page.cpp
-    updater.cpp
     script.cpp)
 if(PLATFORM_SWITCH)
     list(APPEND O2N_UI_SOURCES platform_switch.c
@@ -142,12 +141,6 @@ target_compile_definitions(o2n-settings PRIVATE O2N_UI_VERSION="${O2N_VERSION}")
 target_compile_options(o2n-settings PRIVATE -ffunction-sections -fdata-sections -Wall
     -Wno-unused-parameter)
 target_link_libraries(o2n-settings PRIVATE borealis o2n_common)
-if(PLATFORM_SWITCH)
-    # In-app updater downloads the latest NRO over HTTPS from GitHub.
-    target_include_directories(o2n-settings PRIVATE "${DEVKITPRO}/portlibs/switch/include")
-    target_link_directories(o2n-settings PRIVATE "${DEVKITPRO}/portlibs/switch/lib")
-    target_link_libraries(o2n-settings PRIVATE curl mbedtls mbedx509 mbedcrypto z)
-endif()
 if(PLATFORM_DESKTOP)
     target_compile_definitions(o2n-settings PRIVATE O2N_UI_DESKTOP=1)
 else()

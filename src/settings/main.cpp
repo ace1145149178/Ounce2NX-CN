@@ -10,7 +10,6 @@
 #include "kit.hpp"
 #include "screens.hpp"
 #include "script.hpp"
-#include "updater.hpp"
 
 #ifdef __SWITCH__
 #include <switch.h>
@@ -38,6 +37,12 @@ void useStandardFont()
         return;
     }
     NVGcontext* vg = brls::Application::getNVGContext();
+    // The Standard (Japanese) shared font carries a broad CJK set and covers
+    // glyphs the Simplified font may lack. Keep it first in the fallback chain.
+    int standard = brls::Application::getFont(brls::FONT_REGULAR);
+    if (standard != brls::FONT_INVALID && standard != font) {
+        nvgAddFallbackFontId(vg, font, standard);
+    }
     for (const std::string& name :
          {brls::FONT_CHINESE_SIMPLIFIED_EXT, brls::FONT_CHINESE_TRADITIONAL,
           brls::FONT_KOREAN_REGULAR, brls::FONT_SWITCH_ICONS, brls::FONT_MATERIAL_ICONS}) {
@@ -52,20 +57,12 @@ void useStandardFont()
 
 int main(int argc, char* argv[])
 {
-    o2n::ui::updater::setSelfArg(argc > 0 ? argv[0] : nullptr);
     for (int i = 1; i < argc; i++) {
         if (std::strcmp(argv[i], "-d") == 0) {
             brls::Logger::setLogLevel(brls::LogLevel::LOG_DEBUG);
         }
     }
     o2n::ui::loadGames();
-
-#ifdef __SWITCH__
-    // A launch that reaches here means the previous update (if any) booted.
-    o2n::ui::updater::confirmRunning();
-    // Apply a staged update downloaded by the System page's check-for-update.
-    o2n::ui::updater::applyPending();
-#endif
 
     const std::string lang = o2n::ui::uiLanguage();
     brls::Platform::APP_LOCALE_DEFAULT =

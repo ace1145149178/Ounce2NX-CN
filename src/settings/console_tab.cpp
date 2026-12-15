@@ -5,7 +5,6 @@
 #include "games.hpp"
 #include "kit.hpp"
 #include "screens.hpp"
-#include "updater.hpp"
 
 namespace o2n::ui
 {
@@ -38,34 +37,6 @@ class ConsoleTab : public Page
         addSetting(langBox, lang);
         setNote(lang, "");
         content->addView(langBox);
-
-        // In-app updater: check the fork's latest GitHub release and stage its NRO.
-        {
-            auto box = card();
-            box->addView(note(tr("Check for a new localization release"), 17));
-            auto buttons = row();
-            buttons->setMarginTop(14);
-            auto b = button(tr("Check for update"), ButtonKind::Plain, [] {
-                toast(tr("Checking for updates..."));
-                brls::async([] {
-                    updater::DownloadResult r = updater::downloadLatest();
-                    brls::sync([r] {
-                        if (r.ok) {
-                            alert(tr("Update downloaded"),
-                                  tr("Version {0} is ready. Exit and reopen this app to install it.", r.version));
-                        } else if (r.error == "current") {
-                            toast(tr("Already up to date"));
-                        } else {
-                            toast(tr("Update check failed"));
-                        }
-                    });
-                });
-            });
-            b->setWidth(240);
-            buttons->addView(b);
-            box->addView(buttons);
-            content->addView(box);
-        }
 
         content->addView(section(tr("Last run")));
         content->addView(lastRun());
